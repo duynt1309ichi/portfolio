@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nguyễn Thế Duy · 2D and web game developer</title>
+<meta name="description" content="2D and web games you can play in the browser, and small game development jobs at a fixed price.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Nguyễn Thế Duy · 2D and web game developer">
+<meta property="og:description" content="Three playable demos and small game development jobs at a fixed price.">
+<meta property="og:image" content="https://duynt1309ichi.github.io/portfolio/media/ninja-sword.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Rokkitt:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#c4ebf5,#123440);--ink:light-dark(#2b1210,#f8ece2);--gold:light-dark(#f4c22b,#4d3a06);--page:light-dark(#fff,#1c1210);--tile:light-dark(#a92f18,#6e2110)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+section,header,footer{padding:clamp(36px,5vw,72px) max(16px,calc((100vw - 1200px)/2),4vw)}
+h1,h2,h3{font-family:Rokkitt,Cambria,"Times New Roman",serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,64px)}h2{font-size:clamp(32px,4.4vw,48px)}h3{font-size:26px}
+p{margin:14px 0 0;max-width:66ch}
+a{color:inherit;text-underline-offset:4px}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;margin-bottom:clamp(20px,3vw,40px)}
+nav a{padding:10px 0;font-weight:600}
+header{background:var(--sky);padding-top:14px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{font-size:19px}
+.hero svg{display:block;width:100%;height:auto}
+.btn{display:inline-flex;align-items:center;min-height:48px;margin-top:24px;padding:0 24px;border-radius:14px;background:#a3231a;color:#fff;font-weight:600;text-decoration:none}
+.serve{background:var(--gold)}
+ul,ol,dl{list-style:none;margin:28px 0 0;padding:0}
+.serve li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(0,5fr);gap:8px 32px;padding:22px 0;border-top:2px solid currentColor}
+.serve p{margin:0}
+.live{background:var(--tile);color:#fff6ea}
+.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);margin-top:24px}
+.shots.marble{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}.two p{margin:0}.big{font-size:20px;line-height:1.5}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px}
+dt{font-weight:600}dd{margin:4px 0 0}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 32px}
+.steps li{border-top:6px solid #a3231a;padding-top:16px}
+.steps p{margin-top:8px}
+footer{background:var(--sky)}
+.contact{font:700 clamp(28px,4vw,44px)/1.2 Rokkitt,Georgia,serif;margin-top:12px}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.serve li{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.serve h3{grid-column:1/-1}}
+@media(max-width:600px){.hero,.two,.skills,.steps,.serve li{grid-template-columns:minmax(0,1fr)}}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px;align-items:start}
+figure{margin:0}img{display:block;width:100%;height:auto;border-radius:10px;object-fit:cover}
+.wide img{aspect-ratio:8/5}figcaption{font-size:14px;line-height:1.45;margin-top:8px}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.strip img{aspect-ratio:9/16;border-radius:16px}
+.strip img:nth-child(2){margin-top:28px}.strip img:nth-child(odd){margin-bottom:28px}
+.inle{background:#0d4a52;color:#eafaf7}.inle .shots img{aspect-ratio:412/892}.inle .btn{background:#ffb14a;color:#2a1602}.shots.marble{max-width:820px}
+.ninja .btn,.night .btn{background:#ffb14a;color:#2a1602}.duo dl+.btn{grid-column:2;justify-self:start;margin-top:0}
+.ninja{background:light-dark(#1d4a3b,#12332a);color:#effaf2}.night{background:#1b1140;color:#f1ecff}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,5vw,72px)}
+.duo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;margin-top:24px;align-items:start}.duo img{aspect-ratio:3/4;object-position:50% 40%}
+.duo dt:first-child{margin-top:0}.duo dt{margin-top:16px}.duo dl{margin:0}
+@media(max-width:900px){.pair{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.shots.wide{grid-template-columns:minmax(0,1fr)}.shots{gap:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="Page"><a href="#games">Games</a><a href="#services">What I can do for you</a><a href="#work">How I work</a><a href="#contact">Contact</a></nav>
+<div class="hero">
+<div>
+<h1>Nguyễn Thế Duy</h1>
+<p>I build 2D and web games in Hanoi, Vietnam: game assets, gameplay and UI code, backend integration and live operations. I take small jobs at one fixed price.</p>
+<a class="btn" href="#games">See the games</a>
+</div>
+<div class="strip"><img src="media/inle-play-1.jpg" alt="Rowing a boat on a river in Inle Guardian"><img src="media/string-play.jpg" alt="Four characters cutting strings in Stringmaster"><img src="media/domino-1v1.jpg" alt="Domino table with two players"></div>
+</div>
+</header>
+
+<main>
+<section class="inle" id="games">
+<h2>Inle Guardian</h2>
+<div class="two">
+<p class="big">A boat game on Inle Lake for phone browsers. Drag to row through river mazes, find your way with the minimap and free lake creatures from purple mud.</p>
+<p>JavaScript and three.js, in English and Burmese. I am the main developer, from assets to code. This is a public demo and still in development.</p>
+</div>
+<a class="btn" href="https://inle-guardian.jarvis.com.vn/" target="_blank" rel="noopener">Play the demo</a>
+<div class="shots"><figure><img loading="lazy" src="media/inle-play-1.jpg" alt="A boat on a river with reeds and vegetable gardens"><figcaption>Stage 1, Floating Gardens</figcaption></figure><figure><img loading="lazy" src="media/inle-play-2.jpg" alt="A boat rowing between two river banks with lotus flowers"><figcaption>Rowing along the river</figcaption></figure><figure><img loading="lazy" src="media/inle-cave.jpg" alt="Start screen of a dark cave with glowing purple crystals"><figcaption>Crystal Cave level</figcaption></figure></div>
+</section>
+
+<section class="live">
+<h2>Mahar Fighter</h2>
+<div class="two">
+<p class="big">A live 2D action RPG in the browser. Players fight through stages and bosses, and meet other players in PvP matches and World Boss events.</p>
+<p>Unity WebGL. I built the leaderboard, shop, PvP result screens, World Boss event and layouts for phone and tablet, and I reduced the build size.</p>
+</div>
+<div class="shots wide"><figure><img loading="lazy" src="media/mahar-fight.jpg" alt="A knight and an orc fighting in a town"><figcaption>Combat, captured in the Unity editor</figcaption></figure><figure><img loading="lazy" src="media/mahar-town.jpg" alt="A hero with a wooden sword and townspeople"><figcaption>Town scene, captured in the Unity editor</figcaption></figure><figure><img loading="lazy" src="media/mahar-boss-concept.jpg" alt="A small knight facing a frost giant"><figcaption>Concept art for a World Boss event</figcaption></figure></div>
+<p>I am the main developer on all six games here (front-end on Domino Battle), from assets to code, and I am involved in live operations of the released ones. This is work for Jarvis Global, since October 2025.</p>
+</section>
+
+<section class="ninja">
+<h2>Ninja Rian</h2>
+<div class="two">
+<p class="big">A 2D platformer with sword and dart combat, traps, bosses and four world maps.</p>
+<p>Unity. I restored an older game, then added auto-login, a shop, a leaderboard and a popup system. Jumps and hits feel better with coyote time and hit-stop. The demo runs offline with sample data.</p>
+</div>
+<a class="btn" href="https://duynt1309ichi.github.io/ninja-rian-demo/" target="_blank" rel="noopener">Play the demo (44 MB)</a>
+<div class="shots wide"><figure><img loading="lazy" src="media/ninja-play.jpg" alt="Ninja collecting coins in a forest level"><figcaption>Forest level</figcaption></figure><figure><img loading="lazy" src="media/ninja-sword.jpg" alt="Ninja swinging a sword in a neon city"><figcaption>Sword attack, level 2</figcaption></figure><figure><img loading="lazy" src="media/ninja-weekly.jpg" alt="Weekly leaderboard with sample players"><figcaption>Weekly leaderboard, sample players</figcaption></figure></div>
+</section>
+
+<section class="night">
+<div class="pair">
+<div><h2>Domino Battle</h2>
+<div class="duo"><img loading="lazy" style="object-position:top" src="media/domino-2v2.jpg" alt="Domino table with two teams of two">
+<dl><dt>The game</dt><dd>Online dominoes for two players or two teams of two.</dd><dt>My role</dt><dd>Main front-end developer, with a team: play rooms, the 2v2 table, leaderboard and profile screens.</dd><dt>Technology</dt><dd>React, TypeScript</dd><dt>Status</dt><dd>In development. The picture shows a sample match.</dd></dl></div></div>
+<div><h2>Stringmaster</h2>
+<div class="duo"><img loading="lazy" style="object-position:50% 30%" src="media/string-play.jpg" alt="Characters bouncing in a ring and cutting each other's strings">
+<dl><dt>The game</dt><dd>A physics battle in a ring. Each character ties strings to the wall and cuts the strings of others. The last one with strings wins.</dd><dt>My role</dt><dd>Main developer</dd><dt>Technology</dt><dd>React, TypeScript, Canvas</dd><dt>Status</dt><dd>Playable prototype</dd></dl><a class="btn" href="https://duynt1309ichi.github.io/stringmaster-demo/" target="_blank" rel="noopener">Play the prototype</a></div></div>
+</div>
+</section>
+
+<section>
+<h2>Marble Jumble</h2>
+<p>A live marble shooter made in Unity: aim, shoot and match the colours. Main developer.</p>
+<div class="shots marble"><figure><img loading="lazy" src="media/marble-home.jpg" alt="Marble Jumble home screen with a play button"><figcaption>Home screen</figcaption></figure><figure><img loading="lazy" src="media/marble-event-concept.jpg" alt="A stone frog shooting marbles in a holiday scene"><figcaption>Concept art for a holiday event</figcaption></figure></div>
+</section>
+
+<section class="serve" id="services">
+<h2>What I can do for you</h2>
+<ul>
+<li><h3>Unity UI and popups</h3><p>Menus, shops, reward popups, settings and result screens, made from your design or a rough sketch.</p><p><strong>You get:</strong> working screens and prefabs in your Unity project, checked on phone, tablet and desktop sizes.</p></li>
+<li><h3>2D game assets and UI art</h3><p>Icons, buttons, popups, backgrounds and simple characters, including AI-assisted art.</p><p><strong>You get:</strong> PNG files cut and sized for your game, and imported into Unity if you want.</p></li>
+<li><h3>Bug fixing</h3><p>Send me the project, your Unity version and the steps that show the bug.</p><p><strong>You get:</strong> the fix, the cause in plain words, and a list of the files I changed.</p></li>
+<li><h3>WebGL build size reduction</h3><p>I find what takes up space, then reduce textures, audio, fonts and unused files.</p><p><strong>You get:</strong> a smaller build, the size before and after, and a list of what changed.</p></li>
+<li><h3>Small 2D prototype</h3><p>One core idea, playable, with simple art, so you can test it before you spend more.</p><p><strong>You get:</strong> a WebGL or Windows build and the full Unity project.</p></li>
+<li><h3>Leaderboard, shop or API integration</h3><p>I connect your Unity game to your server: login, scores, items and rewards.</p><p><strong>You get:</strong> the connected feature, loading and error messages, and short setup notes.</p></li>
+</ul>
+</section>
+
+<section>
+<h2>Tools I use</h2>
+<dl class="skills">
+<div><dt>Game</dt><dd>Unity 6, C#, WebGL, three.js, React, TypeScript</dd></div>
+<div><dt>Online</dt><dd>Client-server multiplayer, Photon Fusion, REST API, ASP.NET Core</dd></div>
+<div><dt>Daily work</dt><dd>Git, Figma, Docker, and Claude, an AI assistant</dd></div>
+</dl>
+</section>
+
+<section id="work" style="padding-top:0">
+<h2>How I work</h2>
+<ol class="steps">
+<li><h3>Agree on the scope</h3><p>We write down what is included, what is not, the price and the deadline. Work starts after you say yes.</p></li>
+<li><h3>Deliver in milestones</h3><p>The job is split into small parts. You test each part before I start the next one.</p></li>
+<li><h3>Hand over</h3><p>You receive the files listed in the scope, with short notes on how to use them.</p></li>
+<li><h3>Fix bugs</h3><p>I fix bugs in the agreed work. We set the length of the fix period before I start.</p></li>
+</ol>
+</section>
+</main>
+
+<footer id="contact">
+<h2>Tell me about your game</h2>
+<p>Send a short description, your Unity version and your deadline. I will reply with questions or a price.</p>
+<p class="contact">Reply to me on the site where you found this page.</p>
+<p>I speak Vietnamese (native) and English (B1), so written messages work best.</p>
+</footer>
+</body>
+</html>
